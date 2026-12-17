@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课表 · 空间导航</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>校园资讯 · 吃饭 / 课表 / 自习室</h1><p>面向校园日常的三件事：少排一次队、少绕一段路、少白跑一次自习室</p></div></header>
+<nav class="tabs"><div class="wrap">
+<a href="index.html">首页</a>
+<a href="canteen.html">① 吃饭 · 错峰就餐</a>
+<a href="timetable.html" class="active">② 课表 · 空间导航</a>
+<a href="studyroom.html">③ 自习室 · 座位情况</a>
+</div></nav>
+<main><div class="wrap">
+<h2 class="sec">我的课表</h2>
+
+<div class="card" style="padding:0;overflow-x:auto">
+  <table id="ttGrid" style="border-collapse:collapse;width:100%;min-width:900px">
+  </table>
+</div>
+
+<h2 class="sec">空间导航</h2>
+<div class="grid g2">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:16px" id="floorTitle">楼层简图</h3>
+      <button class="btn ghost" id="viewToggle" style="padding:5px 12px;font-size:12px;display:none">切换三维视图</button>
+    </div>
+    <div id="floorMap" style="background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:200px"></div>
+    <div id="map3d" style="display:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfcfe">
+      <iframe id="mapFrame" title="教学楼三维模型" style="width:100%;height:520px;border:0"></iframe>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:16px">位置指引</h3>
+    <div id="routeBox"></div>
+  </div>
+</div>
+
+<div class="notice" style="margin-top:16px">点击课表格子可查看该课程的位置指引。</div>
+</div></main>
+<footer class="footer">课程设计作业 · 演示数据为模拟生成，不含任何真实个人信息</footer>
+<script src="assets/data/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/echarts.min.js"></script>
+<script src="assets/js/timetable.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>吃饭 · 错峰就餐</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>校园资讯 · 吃饭 / 课表 / 自习室</h1><p>面向校园日常的三件事：少排一次队、少绕一段路、少白跑一次自习室</p></div></header>
+<nav class="tabs"><div class="wrap">
+<a href="index.html">首页</a>
+<a href="canteen.html" class="active">① 吃饭 · 错峰就餐</a>
+<a href="timetable.html">② 课表 · 空间导航</a>
+<a href="studyroom.html">③ 自习室 · 座位情况</a>
+</div></nav>
+<main><div class="wrap">
+<h2 class="sec">就餐人流</h2>
+
+<div class="grid g4">
+  <div class="card"><div class="lbl">当前时刻</div><div class="kpi" id="kpiTime" style="font-size:22px">12:00</div><div class="small muted" id="kpiSub">--</div></div>
+  <div class="card"><div class="lbl">交易频率</div><div class="kpi" id="kpiFreq">--<small>笔/分</small></div><div class="small muted">三个窗口合计</div></div>
+  <div class="card"><div class="lbl">平均每条队伍</div><div class="kpi" id="kpiQueue">--<small>人</small></div><div class="small muted" id="kpiQueueSub">--</div></div>
+  <div class="card"><div class="lbl">建议</div><div class="kpi" id="kpiAdvice" style="font-size:19px">--</div><div class="small muted" id="kpiAdviceSub">--</div></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <span class="lbl">时刻：</span>
+    <input type="range" id="timeSlider" min="600" max="1135" step="5" value="720" style="flex:1;min-width:220px">
+    <b id="timeLabel" style="font-size:20px;min-width:64px">12:00</b>
+    <button class="btn ghost" id="playBtn" style="padding:6px 14px;font-size:13px">▶ 自动播放</button>
+  </div>
+</div>
+
+<h2 class="sec">全天人流波动</h2>
+<div class="card">
+  <div id="chartDay" style="height:340px"></div>
+  <div class="legend">
+    <span><i style="background:#e0574a"></i>平均队伍长度（人）</span>
+    <span><i style="background:#2f6fed"></i>交易频率（笔/分钟）</span>
+  </div>
+</div>
+
+<h2 class="sec">就餐建议</h2>
+<div class="card" id="advice"></div>
+
+<div class="notice" style="margin-top:16px">演示数据为模拟生成，用于展示功能。</div>
+</div></main>
+<footer class="footer">课程设计作业 · 演示数据为模拟生成，不含任何真实个人信息</footer>
+<script src="assets/data/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/echarts.min.js"></script>
+<script src="assets/js/canteen.js"></script>
+</body>
+</html>

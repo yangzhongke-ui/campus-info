@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自习室 · 座位情况</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>校园资讯 · 吃饭 / 课表 / 自习室</h1>
+<p>面向校园日常的三件事：少排一次队、少绕一段路、少白跑一次自习室</p></div></header>
+<nav class="tabs"><div class="wrap">
+<a href="index.html">首页</a>
+<a href="canteen.html">① 吃饭 · 错峰就餐</a>
+<a href="timetable.html">② 课表 · 空间导航</a>
+<a href="studyroom.html" class="active">③ 自习室 · 座位情况</a>
+</div></nav>
+<main><div class="wrap">
+
+<h2 class="sec">自习室座位情况 </h2>
+<div class="notice">演示数据为模拟生成，用于展示功能。</div>
+
+<div class="grid g4" id="srKpi"></div>
+
+<h2 class="sec">各自习室 </h2>
+<div class="card">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+    <span class="lbl">筛选：</span>
+    <button class="btn ghost" data-f="all" style="padding:6px 14px;font-size:13px">全部</button>
+    <button class="btn ghost" data-f="power" style="padding:6px 14px;font-size:13px">有插座</button>
+    <button class="btn ghost" data-f="free" style="padding:6px 14px;font-size:13px">有空位(≥20)</button>
+    <button class="btn ghost" data-f="lib" style="padding:6px 14px;font-size:13px">仅图书馆</button>
+  </div>
+  <div id="srList" class="grid g2"></div>
+</div>
+
+<h2 class="sec">全天占用率趋势 </h2>
+<div class="card">
+  <div id="chartTrend" style="height:300px"></div>
+  <p class="small muted" style="margin-bottom:0">曲线显示：座位总数始终充足，但<b>需求高度集中在 17:00–19:00</b>。这说明自习难的主要原因是"不知道哪里有空位"，而不是"没有座位"——这正是本模块要解决的问题。</p>
+</div>
+
+<footer class="footer">课程设计作业 · 演示数据为模拟生成，不含任何真实个人信息</footer>
+<script src="assets/data/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/alg.js"></script>
+<script src="assets/echarts.min.js"></script>
+<script src="assets/js/studyroom.js"></script>
+</body>
+</html>

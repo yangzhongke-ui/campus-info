@@ -8,12 +8,13 @@ let chart=null;
 function hhmm(min){ const h=Math.floor(min/60),m=Math.round(min%60); return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'); }
 function at(m){ return S[Math.min(Math.max(m-600,0), S.length-1)]; }
 
-// 找当天最空的时段(队伍最短)且在接下来 2 小时内
+// 找未来 2 小时内第一个不挤(<=2 人)的时段；找不到则取队伍最短的时刻
 function bestSlot(){
   let best=null;
   for(let m=NOW; m<=Math.min(NOW+120,1139); m+=5){
     const s=at(m);
-    if(!best || s.queue<best.queue) best={m, q:s.queue};
+    if(!best || s.queue < best.q) best={m, q:s.queue};
+    if(m > NOW && s.queue <= 2) return {m, q:s.queue};
   }
   return best;
 }
@@ -36,20 +37,37 @@ function render(){
   document.getElementById('kpiFreq').innerHTML = s.freq + '<small>笔/分</small>';
   document.getElementById('kpiQueue').innerHTML = s.queue + '<small>人</small>';
   document.getElementById('kpiQueueSub').textContent = '每条队伍约 ' + s.queue + ' 人';
-  const hasBetter = best.q < s.queue - 0.2;
-  document.getElementById('kpiAdvice').innerHTML = hasBetter ? hhmm(best.m) : '错开高峰';
-  document.getElementById('kpiAdvice').style.color = hasBetter ? blv.color : lv.color;
-  document.getElementById('kpiAdviceSub').textContent = hasBetter ? ('届时每条队伍约 ' + best.q + ' 人') : ('当前已是高峰，等 40 分钟') ;
+  const busy = s.queue >= 4;                 // 较挤及以上才算高峰
+  const hasBetter = best.q < s.queue - 0.3;
+  let advTitle, advSub, advColor;
+  if(!busy){
+    advTitle = '现在就去';
+    advSub = '当前每条队伍约 ' + s.queue + ' 人';
+    advColor = lv.color;
+  } else if(hasBetter){
+    advTitle = hhmm(best.m);
+    advSub = '届时每条队伍约 ' + best.q + ' 人（约 ' + Math.round(best.m - NOW) + ' 分钟后）';
+    advColor = blv.color;
+  } else {
+    advTitle = '错开高峰';
+    advSub = '未来一小时内没有明显更空的时段';
+    advColor = lv.color;
+  }
+  document.getElementById('kpiAdvice').innerHTML = advTitle;
+  document.getElementById('kpiAdvice').style.color = advColor;
+  document.getElementById('kpiAdviceSub').textContent = advSub;
   document.getElementById('timeLabel').textContent = hhmm(NOW);
 
   // 建议区
   const box = document.getElementById('advice');
   let lines = [];
   lines.push('<div style="padding:7px 0;border-bottom:1px dashed var(--line)"><b style="color:'+lv.color+'">'+hhmm(NOW)+'</b>　交易频率 '+s.freq+' 笔/分，平均每条队伍约 <b>'+s.queue+' 人</b>（'+lv.txt+'）</div>');
-  if(best.q < s.queue - 0.2){
+  if(!busy){
+    lines.push('<div style="padding:7px 0;border-bottom:1px dashed var(--line)">当前时段较空，建议<b>直接前往</b></div>');
+  } else if(hasBetter){
     lines.push('<div style="padding:7px 0;border-bottom:1px dashed var(--line)">建议 <b style="color:'+blv.color+'">'+hhmm(best.m)+'</b> 前后再来，届时每条队伍约 '+best.q+' 人</div>');
   } else {
-    lines.push('<div style="padding:7px 0;border-bottom:1px dashed var(--line)">未来两小时内没有明显更空的时段，建议直接前往或错开高峰</div>');
+    lines.push('<div style="padding:7px 0;border-bottom:1px dashed var(--line)">未来一小时内没有明显更空的时段，建议错开高峰</div>');
   }
   // 高峰提示
   let peak=null, peakM=0;

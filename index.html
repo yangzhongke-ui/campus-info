@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校园资讯 · 首页</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>校园资讯 · 吃饭 / 课表 / 自习室</h1>
+<p>面向校园日常的三件事：少排一次队、少绕一段路、少白跑一次自习室</p>
+</div></header>
+<nav class="tabs"><div class="wrap">
+<a href="index.html" class="active">首页</a>
+<a href="canteen.html">① 吃饭 · 错峰就餐</a>
+<a href="timetable.html">② 课表 · 空间导航</a>
+<a href="studyroom.html">③ 自习室 · 座位情况</a>
+</div></nav>
+<main><div class="wrap">
+
+<section class="hero card">
+  <div>
+    <h3>校园生活信息查询</h3>
+    <p>三个模块：吃饭看人流、课表看位置、自习室看座位。</p>
+    <a class="btn" href="canteen.html">看错峰就餐</a>
+    <a class="btn ghost" href="timetable.html">看空间导航</a>
+  </div>
+  <div>
+    <div class="lbl">当前演示时间</div>
+    <div class="kpi" id="clock">--:--</div>
+    <div class="small muted" id="datainfo">数据加载中…</div>
+  </div>
+</section>
+
+<div class="notice">演示数据为模拟生成，用于展示功能。</div>
+
+<h2 class="sec">三大板块 </h2>
+<div class="grid g3">
+  <a class="module" href="canteen.html">
+    
+    <h3>吃饭 · 错峰就餐</h3>
+    <p>三个打饭窗口的实时人流强度与错峰建议。</p>
+    
+  </a>
+  <a class="module" href="timetable.html">
+    
+    <h3>课表 · 空间导航</h3>
+    <p>按星期查看课表，点击课程查看楼层简图与动线指引。</p>
+    
+  </a>
+  <a class="module" href="studyroom.html">
+    
+    <h3>自习室 · 座位情况</h3>
+    <p>各自习室占用率、余座与筛选推荐。</p>
+    
+  </a>
+</div>
+
+<footer class="footer">课程设计作业 · 演示数据为模拟生成，不含任何真实个人信息</footer>
+<script src="assets/data/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/alg.js"></script>
+<script>
+(async function(){
+ const d = await loadData();
+ document.getElementById("clock").textContent = new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});
+ document.getElementById("datainfo").textContent = d ? "模拟流水 " + d.days.reduce((a,x)=>a+x.tx.length,0).toLocaleString() + " 笔 / " + d.canteens.reduce((a,c)=>a+c.windows,0) + " 个窗口" : "数据加载失败，请用本地服务器打开";
+})();
+</script>
+</body>
+</html>

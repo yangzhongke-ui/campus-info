@@ -89,7 +89,7 @@ add_rect(s,0,Inches(2.6),SW,Inches(0.06),BLUE)
 txt(s,'校园资讯网站',Inches(1),Inches(1.5),Inches(11),Inches(1),size=46,color=WHITE,bold=True)
 txt(s,'少排一次队 · 少绕一段路 · 少白跑一次自习室',Inches(1),Inches(2.85),Inches(11),Inches(0.6),size=22,color=RGBColor(0xBF,0xD3,0xF5))
 txt(s,'课程设计答辩  |  前端网页 + 云端部署 + 实验报告',Inches(1),Inches(4.0),Inches(10),Inches(0.5),size=16,color=RGBColor(0x9F,0xB4,0xD8))
-txt(s,'姓名：杨睿   学号：2026040342047   班级：软件工程2601B',Inches(1),Inches(5.4),Inches(10),Inches(0.5),size=16,color=WHITE)
+txt(s,'姓名：＿＿＿＿   学号：＿＿＿＿   班级：＿＿＿＿',Inches(1),Inches(5.4),Inches(10),Inches(0.5),size=16,color=WHITE)
 txt(s,'2026 年 12 月',Inches(1),Inches(6.2),Inches(6),Inches(0.4),size=14,color=RGBColor(0x9F,0xB4,0xD8))
 
 # ---------- 2 痛点 ----------
@@ -201,7 +201,7 @@ add_rect(s,0,0,SW,SH,NAVY)
 add_rect(s,0,Inches(3.0),SW,Inches(0.06),BLUE)
 txt(s,'演示结束 · 谢谢',Inches(1),Inches(2.1),Inches(11),Inches(1),size=40,color=WHITE,bold=True,align=PP_ALIGN.CENTER)
 txt(s,'现场演示：点击导航进入三个模块，拖动时间滑块查看错峰建议',Inches(1),Inches(3.5),Inches(11),Inches(0.6),size=18,color=RGBColor(0xBF,0xD3,0xF5),align=PP_ALIGN.CENTER)
-txt(s,'GitHub Pages 链接：见答辩现场演示',Inches(1),Inches(5.0),Inches(11),Inches(0.5),size=16,color=WHITE,align=PP_ALIGN.CENTER)
+txt(s,'GitHub Pages：见答辩现场演示',Inches(1),Inches(5.0),Inches(11),Inches(0.5),size=16,color=WHITE,align=PP_ALIGN.CENTER)
 
 prs.save(OUT)
 print('saved', OUT, os.path.getsize(OUT), 'bytes', len(prs.slides.__iter__.__self__._sldIdLst), 'slides')
